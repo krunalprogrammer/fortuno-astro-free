@@ -1,0 +1,59 @@
+---
+const values = ['Integrity', 'Honesty', 'Innovation', 'Teamwork', 'Transparency'];
+---
+
+<section class="core-values-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="core-values-container">
+      <div class="core-value-tag">
+        <div>#1<br />Finance Company</div>
+      </div>
+      <h2 class="upper-heading font-color-white">Five Core Values</h2>
+      <div class="core-values-heading-container">
+        <ul class="core-values-heading-wrapper" aria-label={values.join(', ')}>
+          {[...values, values[0]].map((value, i) => (
+            <li class="core-values-heading" aria-hidden={i === values.length ? 'true' : undefined}>{value}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Vertical word loop: each step holds 500ms then moves over 1000ms ease-in-out,
+  // snapping back to the first word (the list repeats it at the end). Step offsets
+  // are the original per-breakpoint values, except on mobile: the source used 20px steps
+  // against a 20vw line-height, so the words barely moved; we step by one line instead.
+  const section = document.querySelector('.core-values-section');
+  const list = section.querySelector('.core-values-heading-wrapper');
+  const steps = {
+    desktop: [-10, -185, -370, -550, -720, -910],
+    tablet: [0, -140, -280, -420, -560, -700],
+  };
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const mm = gsap.matchMedia();
+    const build = ([start, ...rest]) => {
+      const tl = gsap.timeline({ repeat: -1, paused: true });
+      tl.fromTo(list, { y: start }, { y: start, duration: 0.5 });
+      rest.forEach((y) => tl.to(list, { y, duration: 1, delay: 0.5, ease: 'power1.inOut' }));
+      ScrollTrigger.create({ trigger: section, start: 'top bottom', once: true, onEnter: () => tl.play() });
+      return () => {
+        tl.kill();
+        gsap.set(list, { clearProps: 'transform' });
+      };
+    };
+    mm.add('(min-width: 992px)', () => build(steps.desktop));
+    mm.add('(min-width: 768px) and (max-width: 991px)', () => build(steps.tablet));
+    mm.add('(max-width: 767px)', () => {
+      const line = list.firstElementChild.getBoundingClientRect().height;
+      return build([0, 1, 2, 3, 4, 5].map((i) => -i * line));
+    });
+  }
+</script>

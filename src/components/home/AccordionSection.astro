@@ -1,0 +1,133 @@
+---
+---
+
+<section class="accordion-section section-spacing">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="accordion-container">
+      <h3 class="h3">Advance Customer Support</h3>
+      <div class="accordion-row fade-in-200-ms">
+        <figure class="accordion-image-wrapper"><img src="/images/Accordion-Image_1Accordion-Image.webp" srcset="/images/Accordion-Image_1Accordion-Image.webp 1010w" sizes="(max-width: 767px) 88vw, (max-width: 991px) 70vw, 44vw" loading="lazy" alt="Accordion Image" class="accordion-image">
+          <div class="accordion-widget-blocks-wrapper shadow-regular">
+            <div class="accordion-widget-block">
+              <div class="accordion-widget-block-title-wrapper">
+                <div class="accordion-widget-block-title-dot"></div>
+                <div>Clients Profit 2022 - 23</div>
+              </div>
+              <div class="accordion-widget-block-number-wrapper">
+                <div class="accordion-widget-block-number">200.5</div>
+                <div class="h6">M</div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="accordion-widget-block">
+              <div class="accordion-widget-block-title-wrapper"><svg class="accordion-widget-block-title-dot">
+                  <circle cx="5" cy="5" r="5" fill="var(--colors--red)"></circle>
+                </svg>
+                <div>Satisfaction Rate</div>
+              </div>
+              <div class="accordion-widget-block-number-wrapper">
+                <div class="accordion-widget-block-number">93.50</div>
+                <div class="h6">%</div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <div class="accordion-blocks-container" data-accordion>
+          <div class="accordion-blocks-wrapper display-flex">
+            <div class="accordion-block w-inline-block w--current" role="button" tabindex="0" aria-expanded="true" aria-controls="accordion-panel-1">
+              <div class="accordion-content-wrapper">
+                <div class="accordion-row-wrapper">
+                  <div class="h5">Real-Time Analytics</div>
+                  <div class="accordion-arrow-wrapper">
+                    <span class="accordion-lottie" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><rect class="accordion-bar accordion-bar-fade" x="7.385" y="0" width="1.23" height="16"></rect><rect class="accordion-bar accordion-bar-turn" x="7.385" y="0" width="1.23" height="16"></rect></svg></span>
+                  </div>
+                </div>
+                <div class="accordion-para-wrapper" id="accordion-panel-1">
+                  <div class="accordion-para">
+                    <p class="paragraph-medium">Fortuno is a popular multi-purpose Astro template designed to suit a wide variety of website needs.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-block w-inline-block" role="button" tabindex="0" aria-expanded="false" aria-controls="accordion-panel-2">
+              <div class="accordion-content-wrapper">
+                <div class="accordion-row-wrapper">
+                  <div class="h5">Custom Reports for Accounts</div>
+                  <div class="accordion-arrow-wrapper">
+                    <span class="accordion-lottie" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><rect class="accordion-bar accordion-bar-fade" x="7.385" y="0" width="1.23" height="16"></rect><rect class="accordion-bar accordion-bar-turn" x="7.385" y="0" width="1.23" height="16"></rect></svg></span>
+                  </div>
+                </div>
+                <div class="accordion-para-wrapper" id="accordion-panel-2">
+                  <div class="accordion-para">
+                    <p class="paragraph-medium">Fortuno is a popular multi-purpose Astro template designed to suit a wide variety of website needs.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-block w-inline-block" role="button" tabindex="0" aria-expanded="false" aria-controls="accordion-panel-3">
+              <div class="accordion-content-wrapper">
+                <div class="accordion-row-wrapper">
+                  <div class="h5">Predictive Analytics Reports</div>
+                  <div class="accordion-arrow-wrapper">
+                    <span class="accordion-lottie" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><rect class="accordion-bar accordion-bar-fade" x="7.385" y="0" width="1.23" height="16"></rect><rect class="accordion-bar accordion-bar-turn" x="7.385" y="0" width="1.23" height="16"></rect></svg></span>
+                  </div>
+                </div>
+                <div class="accordion-para-wrapper" id="accordion-panel-3">
+                  <div class="accordion-para">
+                    <p class="paragraph-medium">Fortuno is a popular multi-purpose Astro template designed to suit a wide variety of website needs.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+
+  // One item is always open (the original was built on tabs). Opening: panel height
+  // 0 → auto (500ms), paragraph rises 100px + fades in (200ms), "+" morphs to "−" and
+  // the title turns blue. Closing reverses over 500ms.
+  const accordion = document.querySelector('[data-accordion]');
+  const items = [...accordion.querySelectorAll('.accordion-block')];
+
+  function setOpen(item, open, instant = false) {
+    const panel = item.querySelector('.accordion-para-wrapper');
+    const text = item.querySelector('.paragraph-medium');
+    item.classList.toggle('w--current', open);
+    item.setAttribute('aria-expanded', String(open));
+    gsap.killTweensOf([panel, text]);
+    if (instant) {
+      gsap.set(panel, { height: open ? 'auto' : 0 });
+      gsap.set(text, { y: open ? 0 : 100, opacity: open ? 1 : 0 });
+      return;
+    }
+    if (open) {
+      gsap.fromTo(text, { y: 100, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, ease: 'power1.inOut' });
+      gsap.to(panel, { height: 'auto', duration: 0.5, ease: 'power1.inOut' });
+    } else {
+      gsap.to(text, { y: 100, opacity: 0, duration: 0.5, ease: 'power1.inOut' });
+      gsap.to(panel, { height: 0, duration: 0.5, ease: 'power1.inOut' });
+    }
+  }
+
+  items.forEach((item) => {
+    setOpen(item, item.classList.contains('w--current'), true);
+    const activate = () => {
+      if (item.classList.contains('w--current')) return;
+      items.forEach((other) => other !== item && other.classList.contains('w--current') && setOpen(other, false));
+      setOpen(item, true);
+    };
+    item.addEventListener('click', activate);
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activate();
+      }
+    });
+  });
+</script>

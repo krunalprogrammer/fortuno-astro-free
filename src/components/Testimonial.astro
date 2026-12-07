@@ -1,0 +1,30 @@
+---
+import PlayButton from './PlayButton.astro';
+import TrustedBy from './TrustedBy.astro';
+
+// Home shows the "Trusted by" marquee under the testimonial; Service shows a spacer instead.
+const { trustedBy = true } = Astro.props;
+---
+
+<section class="testimonial-section section-spacing">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="testimonial-container">
+      <h2 class="h2">Client’s Testimonial</h2>
+      <div class="testimonial-wrapper without-bottom-margin fade-in-200-ms">
+        <div class="testimonial-text-wrapper shadow-regular">
+          <div class="testimonial-quote-icon"><img loading="lazy" src="/images/Quote-Icon_1Quote-Icon.webp" alt="" class="testimonial-quote-icon" /></div>
+          <div class="quote-text-large">Provided the funding and guidance we needed to scale our business.</div>
+          <div class="reviewer-details-wrapper">
+            <div class="h5">Zack Dowson</div>
+            <div class="paragraph-small blue-font-color">IT Professional</div>
+          </div>
+        </div>
+        <div class="testimonial-light-box"><img alt="Client sharing their experience" src="/images/Testimonial-Light-Box-Image_1Testimonial-Light-Box-Image.webp" srcset="/images/Testimonial-Light-Box-Image_1Testimonial-Light-Box-Image.webp 1434w" sizes="(max-width: 767px) 88vw, (max-width: 991px) 70vw, 58vw" loading="lazy" class="testimonial-light-box-image" />
+          <PlayButton label="Play client testimonial video" />
+        </div>
+      </div>
+      {trustedBy && <TrustedBy />}
+    </div>
+    {!trustedBy && <div class="spacer"></div>}
+  </div>
+</section>

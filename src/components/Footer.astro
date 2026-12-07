@@ -1,0 +1,169 @@
+---
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = (href) => (path === href ? 'page' : undefined);
+const year = new Date().getFullYear();
+---
+
+<footer class="footer-section">
+  <div class="consultation-div">
+    <div class="w-layout-blockcontainer main-container w-container">
+      <div class="consultation-container">
+        <div class="animated-circular-loop-wrapper" data-rotate-loop><img src="/images/Circular-Loop-Text.png" loading="lazy" alt="" class="circular-text"><img src="/images/Consultation-Logo.svg" loading="lazy" alt="" class="animated-circular-logo"></div>
+        <div class="consultation-row">
+          <div class="consultation-heading-wrapper">
+            <div class="upper-heading font-color-white">FREE Consultation</div>
+            <h4 class="footer-cta font-color-white">Let’s have a talk today</h4>
+          </div>
+          <div class="consultation-text-wrapper">
+            <p class="paragraph-medium font-color-white">Fortuno is a multi-purpose Astro theme designed to suit a wide variety of website needs.</p>
+            <div class="consultation-links-wrapper">
+              <a href="tel:1234-567-890" class="link-animation-wrapper white-font-color w-inline-block">
+                <div class="consultation-link">
+                  <div class="consultation-link-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <g clip-path="url(#clip0_5319_523)">
+                        <path d="M4.965 8.0925C6.045 10.215 7.785 11.9475 9.9075 13.035L11.5575 11.385C11.76 11.1825 12.06 11.115 12.3225 11.205C13.1625 11.4825 14.07 11.6325 15 11.6325C15.4125 11.6325 15.75 11.97 15.75 12.3825V15C15.75 15.4125 15.4125 15.75 15 15.75C7.9575 15.75 2.25 10.0425 2.25 3C2.25 2.5875 2.5875 2.25 3 2.25H5.625C6.0375 2.25 6.375 2.5875 6.375 3C6.375 3.9375 6.525 4.8375 6.8025 5.6775C6.885 5.94 6.825 6.2325 6.615 6.4425L4.965 8.0925Z" fill="currentColor"></path>
+                      </g>
+                      <defs>
+                        <clipPath id="clip0_5319_523">
+                          <rect width="18" height="18" fill="currentColor"></rect>
+                        </clipPath>
+                      </defs>
+                    </svg></div>
+                  <div class="link-text-wrapper">
+                    <div class="paragraph-small">1234-567-890</div>
+                    <div class="button-animated-line-wrapper">
+                      <div class="button-animated-line bg-white"></div>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <a href="mailto:hello@example.com" class="link-animation-wrapper white-font-color w-inline-block">
+                <div class="consultation-link">
+                  <div class="consultation-link-icon"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M15.75 0H1.75C0.7875 0 0.00874999 0.7875 0.00874999 1.75L0 12.25C0 13.2125 0.7875 14 1.75 14H15.75C16.7125 14 17.5 13.2125 17.5 12.25V1.75C17.5 0.7875 16.7125 0 15.75 0ZM15.75 12.25H1.75V3.5L8.75 7.875L15.75 3.5V12.25ZM8.75 6.125L1.75 1.75H15.75L8.75 6.125Z" fill="currentColor"></path>
+                    </svg></div>
+                  <div class="link-text-wrapper">
+                    <div class="paragraph-small">hello@example.com</div>
+                    <div class="button-animated-line-wrapper">
+                      <div class="button-animated-line bg-white"></div>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-div">
+    <div class="w-layout-blockcontainer main-container w-container">
+      <div class="footer-container">
+        <div class="footer-block">
+          <div class="footer-title">Services</div>
+          <a href="/service#Finance-Planning" class="footer-links w-inline-block">
+            <div class="link-dot"></div>
+            <div>Financial Planning</div>
+          </a>
+          <a href="/service#Investment-Management" class="footer-links w-inline-block">
+            <div class="link-dot"></div>
+            <div>Investment Management</div>
+          </a>
+          <a href="/service#Insurance-Services" class="footer-links w-inline-block">
+            <div class="link-dot"></div>
+            <div>Insurance Services</div>
+          </a>
+          <a href="/service#Assets-Management" class="footer-links w-inline-block">
+            <div class="link-dot"></div>
+            <div>Asset Management</div>
+          </a>
+        </div>
+        <div class="footer-block">
+          <div class="footer-title">Industries</div>
+          <a href="/service#Technology" class="footer-links w-inline-block">
+            <div class="link-dot"></div>
+            <div>Technology</div>
+          </a>
+          <a href="/service#Real-Estate" class="footer-links w-inline-block">
+            <div class="link-dot"></div>
+            <div>Real Estate</div>
+          </a>
+          <a href="/service#Healthcare" class="footer-links w-inline-block">
+            <div class="link-dot"></div>
+            <div>Healthcare</div>
+          </a>
+          <a href="/service#Agriculture" class="footer-links w-inline-block">
+            <div class="link-dot"></div>
+            <div>Agriculture</div>
+          </a>
+        </div>
+        <div class="footer-block">
+          <div class="footer-title">Pages</div>
+          <a href="/about" class:list={['footer-links w-inline-block', { 'w--current': current('/about') }]} aria-current={current('/about')}>
+            <div class="link-dot"></div>
+            <div>About</div>
+          </a>
+          <a href="/service" class:list={['footer-links w-inline-block', { 'w--current': current('/service') }]} aria-current={current('/service')}>
+            <div class="link-dot"></div>
+            <div>Services</div>
+          </a>
+          <a href="/careers" class:list={['footer-links hiring-tag w-inline-block', { 'w--current': current('/careers') }]} aria-current={current('/careers')}>
+            <div class="link-dot"></div>
+            <div>Careers</div>
+          </a>
+          <a href="/contact" class:list={['footer-links w-inline-block', { 'w--current': current('/contact') }]} aria-current={current('/contact')}>
+            <div class="link-dot"></div>
+            <div>Contact</div>
+          </a>
+        </div>
+        <div class="footer-block">
+          <div class="footer-title">Connect</div>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link w-inline-block">
+            <div class="footer-link-embed"><svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.83203 0.0205078C1.72746 0.0205078 0.832031 0.915939 0.832031 2.02051V18.0205C0.832031 19.1251 1.72746 20.0205 2.83203 20.0205H18.832C19.9366 20.0205 20.832 19.1251 20.832 18.0205V2.02051C20.832 0.915938 19.9366 0.0205078 18.832 0.0205078H2.83203ZM8.10211 8.27352V15.0205H5.9585V8.27352H8.10211ZM8.24339 6.18626C8.24339 6.8337 7.7781 7.35179 7.03058 7.35179H7.03052H7.01659C6.29721 7.35179 5.83203 6.83373 5.83203 6.18626C5.83203 5.52423 6.31153 5.02051 7.04477 5.02051C7.77813 5.02051 8.22946 5.52422 8.24339 6.18626ZM11.4322 15.0205H9.28859L9.28864 15.0204C9.28864 15.0204 9.31677 8.90648 9.28864 8.27339H11.4322V9.22869C11.7171 8.76897 12.227 8.11512 13.3641 8.11512C14.7745 8.11512 15.832 9.07939 15.832 11.1518V15.0205H13.6886V11.411C13.6886 10.504 13.3782 9.88525 12.6026 9.88525C12.0104 9.88525 11.6577 10.3025 11.5027 10.7054C11.4461 10.8496 11.4322 11.051 11.4322 11.2527V15.0205Z" fill="currentColor"></path>
+              </svg></div>
+            <div>Linkedin</div>
+          </a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link w-inline-block">
+            <div class="footer-link-embed"><svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.83203 0.0205078C1.72746 0.0205078 0.832031 0.915939 0.832031 2.02051V18.0205C0.832031 19.1251 1.72746 20.0205 2.83203 20.0205H18.832C19.9366 20.0205 20.832 19.1251 20.832 18.0205V2.02051C20.832 0.915938 19.9366 0.0205078 18.832 0.0205078H2.83203ZM9.23605 10.859V16.0205H11.2575V10.859H13.2418L13.332 9.00059H11.2575V7.64362C11.2575 7.13123 11.3679 6.82252 12.057 6.82252C12.6938 6.82252 13.2773 6.82804 13.2773 6.82804L13.3223 5.09261C13.3223 5.09261 12.7502 5.02051 11.9764 5.02051C10.0654 5.02051 9.23605 6.16596 9.23605 7.41328V9.00059H7.83203V10.859H9.23605Z" fill="currentColor"></path>
+              </svg></div>
+            <div>Facebook</div>
+          </a>
+          <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link w-inline-block">
+            <div class="footer-link-embed"><svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.83203 0.0205078C1.72746 0.0205078 0.832031 0.915939 0.832031 2.02051V18.0205C0.832031 19.1251 1.72746 20.0205 2.83203 20.0205H18.832C19.9366 20.0205 20.832 19.1251 20.832 18.0205V2.02051C20.832 0.915938 19.9366 0.0205078 18.832 0.0205078H2.83203ZM14.5172 8.28323C14.9232 8.23945 15.3172 8.12702 15.6794 7.97081C15.4048 8.37081 15.0604 8.72702 14.6675 9.01459C14.6734 9.10217 14.6734 9.18974 14.6734 9.27732C14.6734 11.946 12.6427 15.0205 8.93144 15.0205C7.78824 15.0205 6.72671 14.6891 5.83203 14.1152C5.99416 14.1341 6.15037 14.14 6.3196 14.14C7.2628 14.14 8.13144 13.8205 8.82493 13.2773C7.93854 13.2584 7.19416 12.6773 6.93854 11.8773C7.06398 11.8951 7.18824 11.9081 7.3196 11.9081C7.4989 11.9076 7.67743 11.8845 7.85097 11.8394C6.92671 11.6525 6.23321 10.8394 6.23321 9.85838V9.83353C6.51291 9.98974 6.82553 10.0777 7.14564 10.0903C6.60245 9.72702 6.24623 9.10927 6.24623 8.40868C6.24506 8.0506 6.33987 7.69876 6.52079 7.38974C7.51369 8.61459 9.00718 9.41459 10.6817 9.50217C10.651 9.35187 10.632 9.19566 10.632 9.03945C10.632 7.92702 11.5314 7.02051 12.6498 7.02051C12.9262 7.0199 13.1998 7.07622 13.4535 7.18597C13.7071 7.29571 13.9355 7.45652 14.1243 7.65838C14.5761 7.57103 15.0093 7.40606 15.4048 7.17081C15.2543 7.63732 14.9387 8.03286 14.5172 8.28323Z" fill="currentColor"></path>
+              </svg></div>
+            <div>Twitter</div>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-strip">
+      <div class="w-layout-blockcontainer main-container w-container">
+        <div class="footer-strip-container">
+          <div class="footer-strip-left-div">
+            <a href="/careers" class="footer-strip-link w-inline-block">
+              <div>Careers</div>
+            </a>
+            <a href="/contact" class="footer-strip-link w-inline-block">
+              <div>Contact</div>
+            </a>
+          </div>
+          <div class="footer-strip-right-div">
+            <div class="footer-strip-text">Copyright © {year}. All Rights Reserved</div>
+            <a href="https://astro.build/" target="_blank" rel="noopener noreferrer" class="footer-strip-link w-inline-block">
+              <div>Built with Astro</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  import { rotateLoop } from '../scripts/animations.js';
+
+  document.querySelectorAll('footer [data-rotate-loop] .circular-text').forEach(rotateLoop);
+</script>

@@ -1,0 +1,118 @@
+---
+import ArrowIcon from '../ArrowIcon.astro';
+---
+
+<section class="contact-form-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="contact-form-container">
+      <div class="contact-form-wrapper w-form">
+        <form id="contact-form" name="contact-form" method="get" class="contact-form" data-contact-form>
+          <div class="contact-form-heading-wrapper">
+            <h2 class="h4">Enquiry Form</h2>
+            <p class="paragraph-regular">Don’t like filling up forms? Mail us then <a href="mailto:hello@example.com" class="form-email-link">hello@example.com</a>
+            </p>
+          </div>
+          <div class="contact-fields-wrapper">
+            <div class="contact-fields-row"><label for="First-Name" class="sr-only">First name</label><input class="contact-input-field w-input" maxlength="256" name="First-Name" placeholder="First name" type="text" id="First-Name" required><label for="Last-Name" class="sr-only">Last name</label><input class="contact-input-field w-input" maxlength="256" name="Last-Name" placeholder="Last name" type="text" id="Last-Name"></div>
+            <div class="contact-fields-row"><label for="Phone-Number" class="sr-only">Phone number</label><input class="contact-input-field w-input" maxlength="256" name="Phone-Number" placeholder="Phone number" type="tel" id="Phone-Number" required><label for="Email-Address" class="sr-only">Email address</label><input class="contact-input-field w-input" maxlength="256" name="Email-Address" placeholder="Email address" type="email" id="Email-Address" required></div>
+            <div class="contact-fields-row"><label for="Profession" class="sr-only">Your profession</label><select id="Profession" name="Profession" class="contact-select-field w-select">
+                <option value="">Your Profession</option>
+                <option value="Option One">Option One</option>
+                <option value="Option Two">Option Two</option>
+                <option value="Option Three">Option Three</option>
+              </select><label for="Need-service-for" class="sr-only">Need service for</label><select id="Need-service-for" name="Need-service-for" class="contact-select-field w-select">
+                <option value="">Need service for</option>
+                <option value="Option One">Option One</option>
+                <option value="Option Two">Option Two</option>
+                <option value="Option Three">Option Three</option>
+              </select></div>
+            <div class="contact-fields-row"><label for="Message" class="sr-only">Message</label><textarea id="Message" name="Message" maxlength="5000" placeholder="Message" required class="contact-input-field with-min-height w-input"></textarea><input type="submit" class="button-primary medium w-button" value="Submit"></div>
+          </div>
+        </form>
+        <div class="w-form-done" role="status">
+          <div>Thank you! Your submission has been received!</div>
+        </div>
+        <div class="w-form-fail" role="alert">
+          <div>Oops! Something went wrong while submitting the form.</div>
+        </div>
+      </div>
+      <div class="contact-link-blocks-wrapper">
+        <div>Address</div>
+        <div class="contact-link-block"><img src="/images/Pin.svg" loading="lazy" alt="map icon" class="contact-link-icon">
+          <div class="contact-link-block-text-wrapper">
+            <div class="paragraph-regular">2972 Westheime Santa Ana, Illinois 85486</div>
+            <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="arrow-link-dark w-inline-block">
+              <div class="arrow-link-dark-text">Find on Map</div>
+              <ArrowIcon />
+            </a>
+          </div>
+        </div>
+        <a href="tel:1800-123-1234" class="link-animation-wrapper w-inline-block">
+          <div class="contact-link-block">
+            <div class="contact-link-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11 3L8 3C7.44772 3 7 3.44771 7 4L7 20C7 20.5523 7.44772 21 8 21L16 21C16.5523 21 17 20.5523 17 20L17 4C17 3.44772 16.5523 3 16 3L13 3M11 3L11 3.9C11 3.95523 11.0448 4 11.1 4L12.9 4C12.9552 4 13 3.95523 13 3.9L13 3M11 3L13 3" stroke="currentColor" stroke-width="2"></path>
+              </svg></div>
+            <div class="contact-link-block-text-wrapper">
+              <div class="link-text-wrapper">
+                <div class="paragraph-regular">1800-123-1234</div>
+                <div class="button-animated-line-wrapper">
+                  <div class="button-animated-line"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+        <a href="mailto:help@example.com" class="link-animation-wrapper w-inline-block">
+          <div class="contact-link-block">
+            <div class="contact-link-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 8C2 7.44772 2.44772 7 3 7H21C21.5523 7 22 7.44772 22 8V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V8Z" stroke="currentColor" stroke-width="2"></path>
+                <path d="M2 8L12 14L22 8" stroke="currentColor" stroke-width="2"></path>
+              </svg></div>
+            <div class="link-text-wrapper">
+              <div class="paragraph-regular">help@example.com</div>
+              <div class="button-animated-line-wrapper">
+                <div class="button-animated-line"></div>
+              </div>
+            </div>
+          </div>
+        </a>
+        <div class="contact-social-link-blocks-wrapper">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="contact-social-link-block w-inline-block">
+            <div class="contact-social-link-embed"><svg width="7" height="14" viewBox="0 0 7 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.42058 13.4001V7.39397H0.851562V5.23147H2.42058V3.38442C2.42058 1.93299 3.3474 0.600098 5.483 0.600098C6.34768 0.600098 6.98706 0.684002 6.98706 0.684002L6.93668 2.70341C6.93668 2.70341 6.28461 2.69698 5.57304 2.69698C4.80291 2.69698 4.67953 3.05621 4.67953 3.65245V5.23147H6.9979L6.89702 7.39397H4.67953V13.4001H2.42058Z" fill="currentColor"></path>
+              </svg></div>
+          </a>
+          <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" class="contact-social-link-block w-inline-block">
+            <div class="contact-social-link-embed"><svg width="13" height="16" viewBox="0 0 13 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6.81925 0.533447C3.72331 0.533447 0.664062 2.57985 0.664062 5.89192C0.664062 7.99816 1.85889 9.19489 2.58303 9.19489C2.88186 9.19489 3.05372 8.36915 3.05372 8.13603C3.05372 7.85791 2.33876 7.26529 2.33876 6.10733C2.33876 3.70191 4.18531 1.99633 6.57498 1.99633C8.6296 1.99633 10.1503 3.15428 10.1503 5.28159C10.1503 6.87037 9.50774 9.85022 7.4256 9.85022C6.67443 9.85022 6.03139 9.31169 6.03139 8.54004C6.03139 7.4089 6.82794 6.31413 6.82794 5.14708C6.82794 3.16673 3.99462 3.52575 3.99462 5.91921C3.99462 6.42183 4.05787 6.97807 4.28428 7.43618C3.86766 9.21356 3.01703 11.8612 3.01703 13.6922C3.01703 14.2575 3.09862 14.8143 3.15269 15.3796C3.25504 15.4935 3.20386 15.4816 3.36076 15.4246C4.88145 13.36 4.82738 12.9565 5.51532 10.2547C5.88656 10.955 6.8458 11.3318 7.60615 11.3318C10.8102 11.3318 12.2498 8.23512 12.2498 5.44387C12.2498 2.47311 9.66078 0.534405 6.81877 0.534405L6.81925 0.533447Z" fill="currentColor"></path>
+              </svg></div>
+          </a>
+          <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" class="contact-social-link-block w-inline-block">
+            <div class="contact-social-link-embed"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13.4042 1.90199C12.9316 2.10504 12.4173 2.25118 11.8875 2.3081C12.4375 1.98265 12.8494 1.4685 13.0458 0.862116C12.5297 1.16791 11.9643 1.38234 11.3747 1.49589C11.1283 1.2335 10.8303 1.02447 10.4992 0.881817C10.1681 0.739169 9.81108 0.665961 9.45035 0.666754C7.99084 0.666754 6.81705 1.84507 6.81705 3.29105C6.81705 3.49411 6.84176 3.69716 6.88192 3.89252C4.69651 3.77869 2.74741 2.73881 1.45161 1.1467C1.2155 1.54836 1.09177 2.00571 1.09329 2.47115C1.09329 3.38181 1.55818 4.18479 2.26708 4.65704C1.84931 4.64066 1.44133 4.52629 1.07631 4.32324V4.35554C1.07631 5.63077 1.98136 6.68757 3.18758 6.93062C2.9611 6.98921 2.72811 7.01919 2.49412 7.01984C2.32268 7.01984 2.16051 7.00292 1.9968 6.97984C2.3304 8.01972 3.30187 8.77501 4.45867 8.79962C3.55361 9.50569 2.41998 9.92103 1.18905 9.92103C0.968193 9.92103 0.764325 9.91334 0.552734 9.88872C1.72034 10.6348 3.10572 11.0655 4.59767 11.0655C9.44109 11.0655 12.0914 7.06906 12.0914 3.60025C12.0914 3.48642 12.0914 3.37258 12.0837 3.25875C12.5964 2.88495 13.0458 2.42193 13.4042 1.90199Z" fill="currentColor"></path>
+              </svg></div>
+          </a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="contact-social-link-block w-inline-block">
+            <div class="contact-social-link-embed"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6.93375 3.71622C5.10926 3.71622 3.6368 5.18278 3.6368 6.99998C3.6368 8.81717 5.10926 10.2837 6.93375 10.2837C8.75825 10.2837 10.2307 8.81717 10.2307 6.99998C10.2307 5.18278 8.75825 3.71622 6.93375 3.71622ZM6.93375 9.13418C5.75386 9.13418 4.79098 8.17515 4.79098 6.99998C4.79098 5.82481 5.75386 4.86578 6.93375 4.86578C8.11365 4.86578 9.07653 5.82481 9.07653 6.99998C9.07653 8.17515 8.11365 9.13418 6.93375 9.13418ZM10.3657 2.81643C9.93975 2.81643 9.59575 3.15905 9.59575 3.58333C9.59575 4.00761 9.93975 4.35024 10.3657 4.35024C10.7917 4.35024 11.1357 4.00921 11.1357 3.58333C11.1358 3.48259 11.116 3.3828 11.0774 3.2897C11.0387 3.1966 10.982 3.11201 10.9105 3.04077C10.839 2.96953 10.754 2.91304 10.6605 2.87455C10.5671 2.83605 10.4669 2.8163 10.3657 2.81643ZM13.3605 6.99998C13.3605 6.1162 13.3685 5.24042 13.3187 4.35824C13.2689 3.33357 13.0342 2.42417 12.2819 1.67488C11.5279 0.923986 10.6165 0.691834 9.58771 0.642201C8.70038 0.592569 7.82108 0.600574 6.93536 0.600574C6.04803 0.600574 5.16873 0.592569 4.28301 0.642201C3.25422 0.691834 2.34117 0.925587 1.58887 1.67488C0.834956 2.42577 0.60187 3.33357 0.552038 4.35824C0.502206 5.24202 0.510244 6.1178 0.510244 6.99998C0.510244 7.88216 0.502206 8.75953 0.552038 9.64171C0.60187 10.6664 0.836563 11.5758 1.58887 12.3251C2.34278 13.076 3.25422 13.3081 4.28301 13.3578C5.17034 13.4074 6.04964 13.3994 6.93536 13.3994C7.82269 13.3994 8.70199 13.4074 9.58771 13.3578C10.6165 13.3081 11.5296 13.0744 12.2819 12.3251C13.0358 11.5742 13.2689 10.6664 13.3187 9.64171C13.3701 8.75953 13.3605 7.88376 13.3605 6.99998ZM11.9459 10.7753C11.8285 11.0667 11.6871 11.2844 11.4604 11.5085C11.2338 11.7343 11.0168 11.8752 10.7242 11.9921C9.87866 12.3267 7.87092 12.2514 6.93375 12.2514C5.99659 12.2514 3.98723 12.3267 3.1417 11.9937C2.84913 11.8768 2.63052 11.7359 2.40547 11.5101C2.17881 11.2844 2.03735 11.0683 1.92001 10.7769C1.58565 9.93311 1.6612 7.93339 1.6612 6.99998C1.6612 6.06657 1.58565 4.06525 1.92001 3.2231C2.03735 2.93171 2.17881 2.71396 2.40547 2.48982C2.63212 2.26567 2.84913 2.12317 3.1417 2.0063C3.98723 1.67328 5.99659 1.74853 6.93375 1.74853C7.87092 1.74853 9.88027 1.67328 10.7258 2.0063C11.0184 2.12317 11.237 2.26407 11.462 2.48982C11.6887 2.71556 11.8302 2.93171 11.9475 3.2231C12.2819 4.06525 12.2063 6.06657 12.2063 6.99998C12.2063 7.93339 12.2819 9.93311 11.9459 10.7753Z" fill="currentColor"></path>
+              </svg></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="spacer"></div>
+</section>
+
+<script>
+  // Static demo form: no backend ships with the theme. Validate natively, then show the
+  // success message the original form used. Set the form's action to your form service to go live.
+  const form = document.querySelector('[data-contact-form]');
+  form?.addEventListener('submit', (e) => {
+    if (form.getAttribute('action')) return;
+    e.preventDefault();
+    const wrapper = form.closest('.w-form');
+    form.style.display = 'none';
+    wrapper.querySelector('.w-form-done').style.display = 'block';
+  });
+</script>

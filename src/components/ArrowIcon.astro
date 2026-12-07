@@ -1,0 +1,13 @@
+---
+// Inline replacement for the original "Arrow" Lottie (23×13 canvas). On hover of the
+// parent link the shaft doubles in length and the head slides 10px right while the
+// colour shifts to blue — see `.arrow-lottie` rules in src/styles/site.css.
+const { size } = Astro.props; // undefined | 'small' | 'medium' | 'large'
+---
+
+<span class:list={['arrow-lottie', size]} aria-hidden="true">
+  <svg viewBox="0 0 23 13" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <rect class="arrow-shaft" x="0" y="5.7" width="9.79" height="1.53"></rect>
+    <path class="arrow-head" d="M12.82 6.46 7.42 11.46 6.38 10.34 9.74 7.23H9.73V5.69H9.74L6.38 2.59 7.42 1.46Z"></path>
+  </svg>
+</span>

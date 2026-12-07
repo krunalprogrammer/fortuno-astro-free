@@ -1,0 +1,46 @@
+---
+// Play button that opens a YouTube video in a modal dialog (replaces the original
+// lightbox widget). One shared <dialog> is created on first use.
+const { videoId = 'r233kDWShkA', label = 'Play video' } = Astro.props;
+---
+
+<button type="button" class="play-icon" data-video-id={videoId} aria-label={label} aria-haspopup="dialog">
+  <span class="play-icon"><svg width="100%" height="100%" viewBox="0 0 95 95" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M66 46L38 64L38 28L66 46Z" fill="currentColor"></path>
+    </svg></span>
+</button>
+
+<script>
+  let dialog;
+
+  function getDialog() {
+    if (dialog) return dialog;
+    dialog = document.createElement('dialog');
+    dialog.className = 'video-lightbox';
+    dialog.setAttribute('aria-label', 'Video');
+    dialog.innerHTML = `
+      <button type="button" class="video-lightbox-close" aria-label="Close video">&times;</button>
+      <div class="video-lightbox-frame"></div>`;
+    document.body.append(dialog);
+    const frame = dialog.querySelector('.video-lightbox-frame');
+    dialog.querySelector('.video-lightbox-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => (frame.innerHTML = ''));
+    return dialog;
+  }
+
+  document.querySelectorAll('button.play-icon[data-video-id]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const d = getDialog();
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${button.dataset.videoId}?autoplay=1`;
+      iframe.title = 'YouTube video';
+      iframe.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+      iframe.allowFullscreen = true;
+      d.querySelector('.video-lightbox-frame').replaceChildren(iframe);
+      d.showModal();
+    });
+  });
+</script>

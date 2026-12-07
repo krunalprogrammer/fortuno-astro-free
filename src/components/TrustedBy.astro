@@ -1,0 +1,54 @@
+---
+// "Trusted by" logo marquee: two rows scrolling in opposite directions.
+// `variant="blue"` uses the light-blue edge gradients for the About page's tinted band.
+const { variant = 'white' } = Astro.props;
+
+const rowOne = ['Logo_1.svg', 'Group-39887.svg', 'Logo-1.svg', 'Logo-2_1.svg', 'Logo-3.svg'];
+const rowTwo = ['Group-39887-1.svg', 'Group-10109_1.svg', 'Logo-4.svg', 'Logo-5.svg', 'Group-8870.svg'];
+const blue = variant === 'blue';
+---
+
+<div class="trusted-by-container fade-in-200-ms" data-marquee>
+  <h3 class="h3">Trusted by 1500+ companies</h3>
+  <div class="trusted-by-rows-wrapper">
+    <div class:list={['clients-white-gradient-left', { 'blue-gradient': blue }]}></div>
+    {[rowOne, rowTwo].map((logos, row) => (
+      <div class:list={['trusted-by-company-logos-row', { 'align-right': row === 1 }]}>
+        {[0, 1].map((copy) => (
+          <div class="trusted-by-company-logos-blocks-wrapper" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {logos.map((logo) => (
+              <figure class="trusted-by-company-logo-block">
+                <img src={`/images/${logo}`} loading="lazy" alt={copy === 0 ? 'Client logo' : ''} class="trusted-by-company-logo" />
+              </figure>
+            ))}
+          </div>
+        ))}
+      </div>
+    ))}
+    <div class:list={['clients-gradient-right', { 'right-gradient': blue }]}></div>
+  </div>
+  <a href="/contact" class="button-secondary large w-button">Partner with us</a>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Row 1 drifts left, row 2 right: 1400px per 20s loop (900px at ≤767px), linear,
+  // started once the block scrolls into view.
+  document.querySelectorAll('[data-marquee]').forEach((marquee) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const [left, right] = marquee.querySelectorAll('.trusted-by-company-logos-row');
+    const mm = gsap.matchMedia();
+    const build = (distance) => {
+      const tl = gsap.timeline({ repeat: -1, paused: true, defaults: { ease: 'none', duration: 20 } });
+      tl.fromTo(left, { x: 0 }, { x: -distance }, 0).fromTo(right, { x: 0 }, { x: distance }, 0);
+      ScrollTrigger.create({ trigger: marquee, start: 'top bottom', once: true, onEnter: () => tl.play() });
+      return () => tl.kill();
+    };
+    mm.add('(min-width: 768px)', () => build(1400));
+    mm.add('(max-width: 767px)', () => build(900));
+  });
+</script>

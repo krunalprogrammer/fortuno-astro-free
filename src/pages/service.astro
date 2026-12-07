@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceHero from '../components/service/ServiceHero.astro';
+import ServicesList from '../components/service/ServicesList.astro';
+import Industries from '../components/service/Industries.astro';
+import Testimonial from '../components/Testimonial.astro';
+---
+
+<BaseLayout
+  title="Service"
+  description="Finance and business consulting agency"
+  image="/images/Our-Mission-Image-1_1Our-Mission-Image-1.webp"
+>
+  <main>
+    <ServiceHero />
+    <ServicesList />
+    <Industries />
+    <Testimonial trustedBy={false} />
+  </main>
+</BaseLayout>

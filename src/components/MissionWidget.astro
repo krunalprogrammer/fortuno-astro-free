@@ -1,0 +1,76 @@
+---
+// Card that expands on hover to reveal a short text + link (Home about image, Careers mission).
+const {
+  title = 'Our Mission',
+  text = 'Fortuno started off as a SaaS company with special focus on building CMS .',
+  href = '/about',
+} = Astro.props;
+---
+
+<div class="widget shadow-heavy" data-mission-widget tabindex="0">
+  <div class="widget-spacer"></div>
+  <div class="widget-text-container">
+    <div class="widget-text-spacer"></div>
+    <div class="widget-text-wrapper">
+      <div class="h6 heading-font-color">{title}</div>
+      <div class="widget-para-wrapper">
+        <p class="paragraph-small">{text}</p>
+        <a href={href} class="link-animation-wrapper w-inline-block">
+          <div class="widget-link">
+            <div class="link-text-wrapper">
+              <div class="widget-link-text">Learn More</div>
+              <div class="button-animated-line-wrapper">
+                <div class="button-animated-line"></div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="widget-text-spacer"></div>
+  </div>
+  <div class="widget-spacer"></div>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+
+  // "Widget Text Appears" / "Widget Text Disappears": the panel opens to 210×140,
+  // spacers grow, then the paragraph + link rise 100px and fade in (200ms).
+  document.querySelectorAll('[data-mission-widget]').forEach((widget) => {
+    const panel = widget.querySelector('.widget-para-wrapper');
+    const text = widget.querySelectorAll('.paragraph-small, .link-animation-wrapper');
+    const spacers = widget.querySelectorAll('.widget-spacer');
+    const textSpacers = widget.querySelectorAll('.widget-text-spacer');
+    let tl;
+
+    const open = () => {
+      tl?.kill();
+      tl = gsap
+        .timeline({ defaults: { ease: 'power1.inOut' } })
+        .set(panel, { display: 'flex', width: 0, height: 0 })
+        .set(text, { y: 100, opacity: 0 })
+        .to(panel, { width: 210, height: 140, duration: 0.1 })
+        .to(text, { y: 0, opacity: 1, duration: 0.2 })
+        .to(spacers, { height: 25, duration: 0.2 }, '<')
+        .set(textSpacers, { width: 35 }, '<');
+    };
+    const close = () => {
+      tl?.kill();
+      tl = gsap
+        .timeline({ defaults: { ease: 'power1.inOut' } })
+        .to(text, { y: 100, opacity: 0, duration: 0.2 })
+        .to(panel, { width: 0, height: 0, duration: 0.2 })
+        .to(textSpacers, { width: 22, duration: 0.2 }, '<')
+        .to(spacers, { height: 10, duration: 0.2 }, '<')
+        .set(panel, { display: 'none' });
+    };
+
+    widget.addEventListener('mouseenter', open);
+    widget.addEventListener('mouseleave', close);
+    widget.addEventListener('focusin', open);
+    widget.addEventListener('focusout', (e) => {
+      if (!widget.contains(e.relatedTarget)) close();
+    });
+  });
+</script>

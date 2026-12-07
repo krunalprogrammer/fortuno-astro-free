@@ -1,0 +1,339 @@
+/*
+ * Additions on top of the ported theme stylesheet (fortuno.css):
+ * positioning the original slider framework used to provide, resets for elements that
+ * became <button>s, and the CSS side of the rebuilt interactions.
+ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:where(button.menu-button, button.hero-slide-arrow-wrapper, button.slider-arrow, button.play-icon) {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--colors--blue);
+  outline-offset: 3px;
+}
+
+/* ---------- Scroll reveals: hidden until src/scripts/reveal.js plays them ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js :is(
+      .fade-in-100-ms, .fade-in-200-ms, .fade-in-300-ms, .fade-in-400-ms,
+      .slide-in-from-bottom-100-ms, .slide-in-from-bottom-200-ms, .slide-in-from-bottom-300-ms, .slide-in-from-bottom-400-ms,
+      .slide-in-from-left-200-ms, .slide-in-from-right-200-ms
+    ) {
+    opacity: 0;
+  }
+}
+
+/* ---------- Navbar (mobile slide-over) ---------- */
+.nav-menu[data-nav-menu-open] {
+  z-index: 2;
+}
+
+/* Close (×) button inside the mobile drawer, aligned with the drawer's logo row. */
+.nav-close {
+  display: none;
+}
+
+@media screen and (max-width: 991px) {
+  .nav-close {
+    position: absolute;
+    z-index: 1;
+    top: 32px;
+    right: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--colors--heading);
+    cursor: pointer;
+    transition: color 0.3s ease-in-out;
+  }
+
+  .nav-close:hover {
+    color: var(--colors--blue);
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .nav-close {
+    top: 22px;
+    right: 22px;
+  }
+}
+
+/* Small laptops (992–1099px): the full desktop bar doesn't fit at the original spacing,
+   so the phone number and "Inquire with us" wrapped to two lines. Tighten the gaps instead. */
+.nav-buttons :is(.link-text-wrapper, .nav-button) {
+  white-space: nowrap;
+}
+
+@media screen and (min-width: 992px) and (max-width: 1099px) {
+  .nav-links {
+    grid-column-gap: 28px;
+    padding-left: 24px;
+  }
+
+  .nav-buttons {
+    grid-column-gap: 20px;
+  }
+
+  .nav-link-wrapper {
+    grid-column-gap: 10px;
+  }
+
+  .nav-button {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+/* ---------- Home hero slider ---------- */
+.home-hero-slider {
+  position: relative;
+}
+
+.home-hero-mask.swiper {
+  overflow: visible;
+}
+
+.hero-slide-arrow-wrapper {
+  position: absolute;
+  z-index: 3;
+}
+
+.home-hero-slider-nav {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40px;
+  margin: auto;
+  padding-top: 10px;
+}
+
+.hero-slider-dot {
+  width: 1em;
+  height: 1em;
+  margin: 0 4.5px 0.5em;
+  padding: 0;
+  border: 0;
+  border-radius: 100%;
+  background-color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: background-color 100ms;
+}
+
+.hero-slider-dot.is-active {
+  background-color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .home-hero-slide :is(.home-hero-slide-tags-wrapper, .big-heading, .home-hero-slide-btn, .home-hero-slide-image, .home-hero-slider-widget) {
+    opacity: 0;
+  }
+}
+
+/* ---------- Services card slider ---------- */
+.services-slider-mask.swiper {
+  overflow: visible;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.slider-arrow {
+  position: absolute;
+  z-index: 3;
+  overflow: hidden;
+  transition: width 0.5s ease, background-color 0.5s ease, color 0.5s ease;
+}
+
+.slider-arrow .arrow-line {
+  transition: width 0.5s ease, border-color 0.5s ease;
+}
+
+.slider-arrow:hover {
+  width: 70px;
+  background-color: var(--colors--heading);
+  color: var(--colors--light-blue);
+}
+
+.slider-arrow:hover .arrow-line {
+  width: 40px;
+  border-color: var(--colors--white);
+}
+
+/* ---------- Arrow icon (was a Lottie): grows + turns blue on hover, 300ms ---------- */
+.arrow-lottie {
+  color: var(--colors--heading);
+  transition: color 0.3s ease-in-out;
+}
+
+.arrow-lottie svg {
+  display: block;
+  width: auto;
+  height: 100%;
+  overflow: visible;
+}
+
+.arrow-lottie .arrow-shaft {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 0.3s ease-in-out;
+}
+
+.arrow-lottie .arrow-head {
+  transition: transform 0.3s ease-in-out;
+}
+
+.arrow-link-dark-text {
+  transition: color 0.3s ease-in-out;
+}
+
+:is(.arrow-link-dark, .service-slide-block):hover :is(.arrow-lottie, .arrow-link-dark-text) {
+  color: var(--colors--blue);
+}
+
+:is(.arrow-link-dark, .service-slide-block):hover .arrow-shaft {
+  transform: scaleX(2.042);
+}
+
+:is(.arrow-link-dark, .service-slide-block):hover .arrow-head {
+  transform: translateX(10.18px);
+}
+
+/* ---------- Accordion ("+" morphs to "−", title turns blue) ---------- */
+.accordion-block {
+  cursor: pointer;
+}
+
+.accordion-block .h5 {
+  transition: color 0.5s;
+}
+
+.accordion-block.w--current .h5 {
+  color: var(--colors--blue);
+}
+
+.accordion-lottie {
+  color: var(--colors--heading);
+}
+
+.accordion-lottie svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.accordion-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out, fill 0.5s ease-in-out;
+}
+
+.accordion-bar-fade {
+  transform: rotate(-90deg);
+}
+
+.accordion-block.w--current .accordion-bar {
+  transition-duration: 0.7s;
+}
+
+.accordion-block.w--current .accordion-bar-fade {
+  transform: rotate(-180deg);
+  opacity: 0;
+}
+
+.accordion-block.w--current .accordion-bar-turn {
+  transform: rotate(-90deg);
+  fill: var(--colors--blue);
+}
+
+.js .accordion-block:not(.w--current) .accordion-para-wrapper {
+  height: 0;
+}
+
+/* ---------- Play button + video lightbox ---------- */
+/* Pin the inner circle to the outer one: a <button> centres its content vertically, so the
+   stylesheet's `inset: auto` would otherwise push the absolute inner span down by half its height. */
+.play-icon > .play-icon {
+  inset: 0;
+  display: block;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+button.play-icon:is(:hover, :focus-visible) > .play-icon {
+  background-color: var(--colors--blue);
+  color: var(--colors--white);
+}
+
+.video-lightbox {
+  width: min(940px, 92vw);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.video-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.video-lightbox-frame {
+  aspect-ratio: 16 / 9;
+}
+
+.video-lightbox-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-lightbox-close {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 36px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---------- Core values word loop ---------- */
+ul.core-values-heading-wrapper {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Mission widget ---------- */
+.widget:focus-visible {
+  outline-offset: 4px;
+}

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import HomeAbout from '../components/home/HomeAbout.astro';
+import NumberSection from '../components/home/NumberSection.astro';
+import IndustriesTabs from '../components/home/IndustriesTabs.astro';
+import Features from '../components/home/Features.astro';
+import AccordionSection from '../components/home/AccordionSection.astro';
+import Testimonial from '../components/Testimonial.astro';
+import GetInTouch from '../components/home/GetInTouch.astro';
+---
+
+<BaseLayout
+  title="Fortuno - Finance & Consulting Astro Theme"
+  description="Champion of finance industry."
+  image="/images/Our-Mission-Image_1Our-Mission-Image.webp"
+>
+  <main>
+    <HomeHero />
+    <HomeAbout />
+    <NumberSection />
+    <IndustriesTabs />
+    <Features />
+    <AccordionSection />
+    <Testimonial />
+    <GetInTouch />
+  </main>
+</BaseLayout>

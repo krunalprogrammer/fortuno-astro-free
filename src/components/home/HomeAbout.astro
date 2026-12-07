@@ -1,0 +1,146 @@
+---
+import ArrowIcon from '../ArrowIcon.astro';
+import MissionWidget from '../MissionWidget.astro';
+import PlayButton from '../PlayButton.astro';
+
+const services = [
+  {
+    href: '/service#Finance-Planning',
+    icon: '/images/Banking-Loans-and-Services.svg',
+    tag: 'Financial Planning',
+    tagColor: 'bg-color-blue-light',
+    title: 'Banking Loans and Services',
+    text: 'Providing banking products and services such as savings accounts, loans, credit cards, and investment opportunities.',
+  },
+  {
+    href: '/service#Investment-Management',
+    icon: '/images/Investment-Portfolio-Management.svg',
+    tag: 'Investment Management',
+    tagColor: 'bg-color-green-light',
+    title: 'Investment Portfolio Management',
+    text: 'Offering portfolio management services, investment advice, and investment products like mutual funds.',
+  },
+  {
+    href: '/service#Insurance-Services',
+    icon: '/images/Insurance-products-and-Services.svg',
+    tag: 'Insurance Services',
+    tagColor: 'bg-color-pink-light',
+    title: 'Insurance products and Services',
+    text: 'Providing insurance products such as life insurance, health insurance, property and casualty insurance, and annuities.',
+  },
+  {
+    href: '/service#Assets-Management',
+    icon: '/images/Creating--Managing-Investment.svg',
+    tag: 'Asset Management',
+    tagColor: 'bg-color-purple-light',
+    title: 'Creating & Managing Investment',
+    text: 'Providing insurance products such as life insurance, health insurance, property and casualty insurance, and annuities.',
+  },
+  {
+    href: '/service#Wealth-Transfer-Services',
+    icon: '/images/Strategies-for-Transferring-Wealth.svg',
+    tag: 'Wealth Transfer Services',
+    tagColor: 'bg-color-orange-light',
+    title: 'Strategies for Transferring Wealth',
+    text: 'Providing insurance products such as life insurance, health insurance, property and casualty insurance, and annuities.',
+  },
+];
+
+// The mask shows ~4 cards at once (overflow: visible), so Swiper's loop needs more slides
+// than the 5 services to keep the right-hand side filled — render the set twice.
+const loopSlides = [...services, ...services];
+---
+
+<section class="home-about-section section-spacing">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="home-about-container">
+      <div class="home-about-image-wrapper fade-in-100-ms"><img src="/images/Home-About-Image_1Home-About-Image.webp" srcset="/images/Home-About-Image_1Home-About-Image.webp 1234w" sizes="(max-width: 767px) 79vw, (max-width: 991px) 70vw, 50vw" loading="lazy" alt="Advisor meeting with a client" class="home-about-image" />
+        <div class="home-about-widget-wrapper">
+          <MissionWidget />
+        </div>
+        <PlayButton label="Play company video" />
+      </div>
+      <div class="home-about-text-wrapper slide-in-from-right-200-ms">
+        <div class="home-about-heading-wrapper">
+          <div class="upper-heading blue-font-color">Introduction</div>
+          <h2 class="h2">Welcome to Fortuno Finance Company</h2>
+        </div>
+        <div class="home-about-para-wrapper">
+          <p class="paragraph-large">Our team of seasoned experts is dedicated to providing <span class="heading-font-color">tailored financial solutions</span> designed to meet your unique goals and objectives.</p>
+          <p class="paragraph-large">Whether you're planning for retirement, investing for your children's education, or simply seeking to grow your wealth, we're here to guide you every step of the way.</p>
+          <div class="home-about-btn-wrapper">
+            <a href="/about" class="button-primary large w-button">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="services-slider-container">
+      <div class="services-slider-heading-wrapper">
+        <h3 class="h3">Services we provide..</h3>
+      </div>
+      <div class="services-slider" data-services-slider>
+        <div class="services-slider-mask swiper">
+          <div class="swiper-wrapper">
+            {loopSlides.map((s) => (
+              <div class="service-slide swiper-slide">
+                <div class="service-slide-content-wrapper">
+                  <a href={s.href} class="service-slide-block w-inline-block">
+                    <img src={s.icon} loading="lazy" width="110" height="119" alt="" class="service-slide-block-icon" />
+                    <div class:list={['service-tag', s.tagColor]}>
+                      <div>{s.tag}</div>
+                    </div>
+                    <h4 class="h4">{s.title}</h4>
+                    <p class="paragraph-medium">{s.text}</p>
+                    <div class="service-slide-link-wrapper">
+                      <div class="arrow-link-dark">
+                        <div class="arrow-link-dark-text">Learn More</div>
+                        <ArrowIcon />
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <button type="button" class="slider-arrow left" aria-label="Previous service" data-services-prev>
+          <span class="slider-arrow-wrapper fliped">
+            <span class="arrow-line"></span>
+            <span class="arrow-embed"><svg width="11" height="18" viewBox="0 0 11 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M1.67774 2.27539L8.74243 9.344L1.67383 16.4087" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+              </svg></span>
+          </span>
+        </button>
+        <button type="button" class="slider-arrow" aria-label="Next service" data-services-next>
+          <span class="slider-arrow-wrapper">
+            <span class="arrow-line"></span>
+            <span class="arrow-embed"><svg width="11" height="18" viewBox="0 0 11 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M1.67774 2.27539L8.74243 9.344L1.67383 16.4087" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+              </svg></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import Swiper from 'swiper';
+  import { Navigation, A11y } from 'swiper/modules';
+  import 'swiper/css';
+
+  // Original: manual arrows only, infinite, 400ms "ease" slide. Card width comes from the
+  // 425px mask in the stylesheet; the 60px (45px on mobile) gap was the slide margin.
+  const root = document.querySelector('[data-services-slider]');
+  new Swiper(root.querySelector('.swiper'), {
+    modules: [Navigation, A11y],
+    slidesPerView: 1,
+    spaceBetween: 45,
+    speed: 400,
+    loop: true,
+    // Keep 4 slides parked on each side of the active one so the visible overflow never runs dry.
+    loopAdditionalSlides: 3,
+    navigation: { prevEl: root.querySelector('[data-services-prev]'), nextEl: root.querySelector('[data-services-next]') },
+    breakpoints: { 768: { spaceBetween: 60 } },
+  });
+</script>

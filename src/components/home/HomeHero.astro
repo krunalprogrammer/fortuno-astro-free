@@ -1,0 +1,199 @@
+---
+const slides = [
+  {
+    tag: 'h1',
+    title: 'Champion of finance industry',
+    tags: [
+      { label: 'Mutual Fund', color: 'bg-color-blue' },
+      { label: 'Insurance', color: 'bg-color-green' },
+      { label: 'Equity Market', color: 'bg-color-red' },
+    ],
+    image: '/images/Slide-Image-1_1Slide-Image-1.webp',
+    width: 1166,
+  },
+  {
+    tag: 'h2',
+    title: 'Unlocking wealth with max return',
+    tags: [{ label: 'Your Investment Strategy Experts', color: 'bg-color-red' }],
+    image: '/images/Slide-Image-2_1Slide-Image-2.webp',
+    width: 1164,
+    widget: { value: '15.5%', label: 'Annual Growth' },
+  },
+  {
+    tag: 'h2',
+    title: 'Empowering your digital finance',
+    tags: [{ label: 'Guide to Cryptocurrency Success', color: 'bg-color-green' }],
+    image: '/images/Slide-Image-3_1Slide-Image-3.webp',
+    width: 1164,
+    negativeMargin: true,
+  },
+];
+---
+
+<section class="home-hero-section">
+  <div class="home-hero-container">
+    <div class="home-hero-slider" data-hero-slider aria-roledescription="carousel" aria-label="Highlights">
+      <div class="home-hero-mask swiper">
+        <div class="swiper-wrapper">
+          {slides.map((slide, i) => {
+            const Heading = slide.tag;
+            return (
+              <div class="home-hero-slide swiper-slide" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
+                <div class="w-layout-blockcontainer main-container w-container">
+                  <div class="home-hero-slide-content-wrapper">
+                    <div class="home-hero-slide-text-wrapper">
+                      <div class="home-hero-slide-tags-wrapper">
+                        {slide.tags.map((t) => (
+                          <div class="home-hero-slide-tag">
+                            <div class:list={['home-hero-slide-tag-circle', t.color]}></div>
+                            <div>{t.label}</div>
+                          </div>
+                        ))}
+                      </div>
+                      <Heading class="big-heading font-color-white">{slide.title}</Heading>
+                      <div class="home-hero-slide-btn">
+                        <a href="/service" class="button-primary large white-hover-effect w-button">See All Services</a>
+                      </div>
+                    </div>
+                    <figure class="home-hero-slide-image-wrapper">
+                      <img src={slide.image} srcset={`${slide.image} ${slide.width}w`} sizes="(max-width: 767px) 88vw, (max-width: 991px) 70vw, 37vw" loading={i === 0 ? 'eager' : 'lazy'} alt={slide.title} class="home-hero-slide-image" />
+                      <div class:list={['hero-slide-image-border-wrapper', { 'with-negative-margin': slide.negativeMargin }]}>
+                        <div class="hero-slide-top-border"></div>
+                        <div class="hero-slide-bottom-border"></div>
+                        <div class="hero-slide-left-border"></div>
+                        <div class="hero-slide-right-border"></div>
+                      </div>
+                      {slide.widget && (
+                        <div class="home-hero-slider-widget-wrapper">
+                          <div class="home-hero-slider-widget">
+                            <img src="/images/Vectors-Wrapper.svg" loading="lazy" width="41" height="41" alt="" class="vectors-wrapper" />
+                            <div class="hero-slider-widget-text-wrapper">
+                              <div class="h2">{slide.widget.value}</div>
+                              <div class="paragraph-small">{slide.widget.label}</div>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </figure>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <button type="button" class="hero-slide-arrow-wrapper left" aria-label="Previous slide" data-hero-prev>
+        <span class="hero-slide-arrow-embed"><svg width="18" height="13" viewBox="0 0 18 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4.3833 7.39754L8.31309 11.3273L8.40148 11.4156L8.31309 11.504L7.22076 12.5964L7.13237 12.6848L7.04398 12.5964L1.03605 6.58852L0.947664 6.50013L1.03605 6.41174L7.04398 0.403799L7.13237 0.31541L7.22076 0.403799L8.31309 1.49614L8.40148 1.58453L8.31309 1.67292L4.3833 5.60272H16.8711H16.9961V5.72772V7.27254V7.39754H16.8711H4.3833Z" fill="currentColor" stroke="currentColor" stroke-width="0.25"></path>
+          </svg></span>
+      </button>
+      <button type="button" class="hero-slide-arrow-wrapper right" aria-label="Next slide" data-hero-next>
+        <span class="hero-slide-arrow-embed"><svg width="18" height="13" viewBox="0 0 18 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M13.6128 7.39754L9.683 11.3273L9.59461 11.4156L9.683 11.504L10.7753 12.5964L10.8637 12.6848L10.9521 12.5964L16.96 6.58852L17.0484 6.50013L16.96 6.41174L10.9521 0.403799L10.8637 0.31541L10.7753 0.403799L9.683 1.49614L9.59461 1.58453L9.683 1.67292L13.6128 5.60272H1.125H1V5.72772V7.27254V7.39754H1.125H13.6128Z" fill="currentColor" stroke="currentColor" stroke-width="0.25"></path>
+          </svg></span>
+      </button>
+      <div class="home-hero-slider-nav" data-hero-dots></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import Swiper from 'swiper';
+  import { Autoplay, EffectFade, Pagination, Navigation, A11y } from 'swiper/modules';
+  import 'swiper/css';
+  import 'swiper/css/effect-fade';
+  import { gsap } from 'gsap';
+
+  // Original slider: 3 slides, autoplay every 4000ms, infinite, "out-in" swap with 0ms
+  // duration. The visible motion is the per-slide intro/outro timeline below.
+  const root = document.querySelector('[data-hero-slider]');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const parts = (slide) => ({
+    tags: slide.querySelector('.home-hero-slide-tags-wrapper'),
+    heading: slide.querySelector('.big-heading'),
+    btn: slide.querySelector('.home-hero-slide-btn'),
+    image: slide.querySelector('.home-hero-slide-image'),
+    top: slide.querySelector('.hero-slide-top-border'),
+    left: slide.querySelector('.hero-slide-left-border'),
+    right: slide.querySelector('.hero-slide-right-border'),
+    bottom: slide.querySelector('.hero-slide-bottom-border'),
+    widget: slide.querySelector('.home-hero-slider-widget'),
+  });
+
+  function hide(slide) {
+    const p = parts(slide);
+    gsap.set([p.tags, p.heading, p.btn], { y: 160, opacity: 0 });
+    gsap.set(p.image, { x: 60, opacity: 0 });
+    gsap.set([p.top, p.bottom], { width: '0%' });
+    gsap.set([p.left, p.right], { height: '0%' });
+    if (p.widget) gsap.set(p.widget, { y: 60, opacity: 0 });
+  }
+
+  // "Text And Image Slide in"
+  function playIn(slide) {
+    const p = parts(slide);
+    gsap.killTweensOf(Object.values(p).filter(Boolean));
+    hide(slide);
+    const tl = gsap.timeline({ defaults: { ease: 'power1.out' } });
+    tl.to([p.top], { width: '100%', duration: 0.8 }, 0)
+      .to([p.left], { height: '100%', duration: 0.8 }, 0)
+      .to(p.tags, { y: 0, opacity: 1, duration: 0.4 }, 0)
+      .to(p.heading, { y: 0, opacity: 1, duration: 0.8 }, 0)
+      .to(p.btn, { y: 0, opacity: 1, duration: 1.2 }, 0)
+      .to(p.right, { height: '100%', duration: 0.75 }, 0.75)
+      .to(p.bottom, { width: '100%', duration: 0.75 }, 0.75)
+      .to(p.image, { x: 0, duration: 1 }, 0.75)
+      .to(p.image, { opacity: 1, duration: 0.5 }, 1);
+    if (p.widget) {
+      tl.to(p.widget, { y: 0, duration: 0.6 }, 1.75).to(p.widget, { opacity: 1, duration: 0.4 }, 1.75);
+    }
+    return tl;
+  }
+
+  // "Text And Image Slide Out"
+  function playOut(slide) {
+    const p = parts(slide);
+    gsap.killTweensOf(Object.values(p).filter(Boolean));
+    const tl = gsap.timeline({ defaults: { ease: 'power1.inOut' } });
+    tl.set(p.image, { x: 60, opacity: 0 }, 0)
+      .to(p.tags, { y: 160, opacity: 0, duration: 0.3 }, 0)
+      .to(p.heading, { y: 160, opacity: 0, duration: 0.6 }, 0)
+      .to(p.btn, { y: 160, opacity: 0, duration: 0.9, ease: 'power1.out' }, 0)
+      .to([p.right], { height: '0%', duration: 0.5 }, 0)
+      .to([p.bottom], { width: '0%', duration: 0.5 }, 0)
+      .to([p.top], { width: '0%', duration: 0.5 }, 0.5)
+      .to([p.left], { height: '0%', duration: 0.5 }, 0.5);
+    if (p.widget) tl.to(p.widget, { y: 60, opacity: 0, duration: 0.5 }, 0);
+    return tl;
+  }
+
+  new Swiper(root.querySelector('.swiper'), {
+    modules: [Autoplay, EffectFade, Pagination, Navigation, A11y],
+    effect: 'fade',
+    fadeEffect: { crossFade: true },
+    speed: 0,
+    loop: true,
+    autoplay: reduced ? false : { delay: 4000, disableOnInteraction: false },
+    navigation: { prevEl: root.querySelector('[data-hero-prev]'), nextEl: root.querySelector('[data-hero-next]') },
+    pagination: {
+      el: root.querySelector('[data-hero-dots]'),
+      clickable: true,
+      bulletClass: 'hero-slider-dot',
+      bulletActiveClass: 'is-active',
+    },
+    a11y: { enabled: true },
+    on: {
+      init(s) {
+        if (reduced) return;
+        s.slides.forEach((slide, i) => i !== s.activeIndex && hide(slide));
+        playIn(s.slides[s.activeIndex]);
+      },
+      slideChange(s) {
+        if (reduced) return;
+        const prev = s.slides[s.previousIndex];
+        if (prev) playOut(prev);
+        playIn(s.slides[s.activeIndex]);
+      },
+    },
+  });
+</script>

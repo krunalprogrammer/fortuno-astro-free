@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AboutHero from '../components/about/AboutHero.astro';
+import Story from '../components/about/Story.astro';
+import CoreValues from '../components/about/CoreValues.astro';
+import Leadership from '../components/about/Leadership.astro';
+import Clients from '../components/about/Clients.astro';
+import JoinTeam from '../components/about/JoinTeam.astro';
+---
+
+<BaseLayout
+  title="About - Our Company"
+  description="You've always believed in best"
+  image="/images/About-Hero-Image_1About-Hero-Image.webp"
+>
+  <main>
+    <AboutHero />
+    <Story />
+    <CoreValues />
+    <Leadership />
+    <Clients />
+    <JoinTeam />
+  </main>
+</BaseLayout>

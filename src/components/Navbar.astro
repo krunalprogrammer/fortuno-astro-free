@@ -1,0 +1,132 @@
+---
+// `dark` switches to the dark logo/links used on light-background heroes (Careers).
+const { dark = false } = Astro.props;
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/service', label: 'Services' },
+  { href: '/careers', label: 'Careers' },
+  { href: '/contact', label: 'Contact' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href) => path === href;
+const logo = dark ? '/images/fortuno-dark-logo.svg' : '/images/fortuno-light-logo.svg';
+---
+
+<div class="navbar-wrapper">
+  <div data-collapse="medium" role="banner" class="navbar w-nav" data-navbar>
+    <div class="overlay" data-nav-overlay></div>
+    <div class="nav-container">
+      <a href="/" class:list={['nav-logo w-inline-block', { 'w--current': isCurrent('/') }]} aria-label="Fortuno home"><img src={logo} alt="Fortuno logo" class="mobile-nav-logo" /></a>
+      <nav class="nav-menu w-nav-menu" id="site-nav-menu" aria-label="Main">
+        <button type="button" class="nav-close" aria-label="Close menu" data-nav-close>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+          </svg>
+        </button>
+        <div class="nav-menu-wrapper">
+          <a href="/" class:list={['brand w-nav-brand', { 'w--current': isCurrent('/') }]} aria-label="Fortuno home"><img src={logo} alt="Fortuno logo" class="logo hide-from-tablet" /><img src="/images/fortuno-dark-logo.svg" alt="Fortuno logo" class="logo hide-on-desktop" /></a>
+          <div class="nav-links">
+            {links.map(({ href, label }) => (
+              <a
+                href={href}
+                class:list={['menu w-nav-link', { 'dark-version': dark, 'w--current': isCurrent(href) }]}
+                aria-current={isCurrent(href) ? 'page' : undefined}
+              >
+                {label}
+              </a>
+            ))}
+          </div>
+          <div class="nav-buttons">
+            <a href="tel:1234-567-890" class:list={['link-animation-wrapper w-inline-block', { 'white-font-on-dt': !dark }]}>
+              <div class="nav-link-wrapper">
+                <div class="nav-link-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="14" cy="14" r="13" stroke="currentColor" stroke-width="2"></circle>
+                    <path d="M11.0009 13.6543C11.9173 15.4552 13.3936 16.9252 15.1945 17.8479L16.5945 16.4479C16.7664 16.2761 17.0209 16.2188 17.2436 16.2952C17.9564 16.5307 18.7264 16.6579 19.5154 16.6579C19.8654 16.6579 20.1518 16.9443 20.1518 17.2943V19.5152C20.1518 19.8652 19.8654 20.1516 19.5154 20.1516C13.54 20.1516 8.69727 15.3088 8.69727 9.33339C8.69727 8.98339 8.98363 8.69702 9.33363 8.69702H11.5609C11.9109 8.69702 12.1973 8.98339 12.1973 9.33339C12.1973 10.1288 12.3245 10.8925 12.56 11.6052C12.63 11.8279 12.5791 12.0761 12.4009 12.2543L11.0009 13.6543Z" fill="currentColor"></path>
+                  </svg></div>
+                <div class="link-text-wrapper">
+                  <div>1234-567-890</div>
+                  <div class="button-animated-line-wrapper">
+                    <div class:list={['button-animated-line', { 'bg-white-on-dt': !dark }]}></div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <a href="/contact" class:list={['nav-button w-button', { dark, 'w--current': isCurrent('/contact') }]}>Inquire with us</a>
+          </div>
+        </div>
+      </nav>
+      <button type="button" class="menu-button w-nav-button" aria-label="Open menu" aria-controls="site-nav-menu" aria-expanded="false" data-nav-toggle>
+        <span class="menu-button-elements">
+          <span class:list={['menu-button-line', { 'dark-version': dark }]}></span>
+          <span class:list={['menu-button-line', { 'dark-version': dark }]}></span>
+          <span class:list={['menu-button-line', { 'dark-version': dark }]}></span>
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+
+  // Mobile menu (≤991px): panel slides in from the right while the overlay fades,
+  // 500ms ease — same as the original "over-right" navbar + overlay interactions.
+  const navbar = document.querySelector('[data-navbar]');
+  const menu = navbar.querySelector('.nav-menu');
+  const overlay = navbar.querySelector('[data-nav-overlay]');
+  const toggle = navbar.querySelector('[data-nav-toggle]');
+  const closeButton = navbar.querySelector('[data-nav-close]');
+  const mobile = window.matchMedia('(max-width: 991px)');
+  let open = false;
+
+  function setOpen(next) {
+    if (next === open) return;
+    open = next;
+    toggle.classList.toggle('w--open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    gsap.killTweensOf([menu, overlay]);
+    if (open) {
+      menu.setAttribute('data-nav-menu-open', '');
+      gsap.set(overlay, { display: 'flex' });
+      gsap.fromTo(menu, { xPercent: 100 }, { xPercent: 0, duration: 0.5, ease: 'power1.inOut' });
+      gsap.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power1.inOut' });
+      closeButton.focus({ preventScroll: true });
+    } else {
+      gsap.to(menu, {
+        xPercent: 100,
+        duration: 0.5,
+        ease: 'power1.inOut',
+        onComplete: () => {
+          menu.removeAttribute('data-nav-menu-open');
+          gsap.set(menu, { clearProps: 'transform' });
+        },
+      });
+      gsap.to(overlay, { opacity: 0, duration: 0.5, ease: 'power1.inOut', onComplete: () => gsap.set(overlay, { display: 'none' }) });
+    }
+  }
+
+  toggle.addEventListener('click', () => setOpen(!open));
+  overlay.addEventListener('click', () => setOpen(false));
+  closeButton.addEventListener('click', () => {
+    setOpen(false);
+    toggle.focus({ preventScroll: true });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && open) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  mobile.addEventListener('change', (e) => {
+    if (e.matches || !open) return;
+    open = false;
+    toggle.classList.remove('w--open');
+    toggle.setAttribute('aria-expanded', 'false');
+    menu.removeAttribute('data-nav-menu-open');
+    gsap.set(menu, { clearProps: 'transform' });
+    gsap.set(overlay, { clearProps: 'all' });
+  });
+</script>
